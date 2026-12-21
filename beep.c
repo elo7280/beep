@@ -42,7 +42,7 @@ int init_beep()
 	if (console == -1) {
 		perror("open /dev/console");
 		console = 0;
-		return 1;
+		return console;
 	}
 
 	return console;
