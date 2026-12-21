@@ -5,7 +5,7 @@
 
 int main()
 {
-	console = init_beep();
+	int console = init_beep();
 
 	beep(console, 440, 2000);
 	usleep(1000000);

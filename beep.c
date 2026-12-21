@@ -23,23 +23,26 @@ void beep(int console, int hz, int milliseconds)
 		return;
 	}
 
-	srns = (milliseconds % 1000) * 1000000L;
+	struct timespec duration = {
+		.tv_sec = milliseconds / 1000,
+		.tv_nsec = (milliseconds % 1000) * 1000000L
+	};
 
-	nanosleep(srns, NULL);
+	nanosleep(&duration, NULL);
 	ioctl(console, KIOCSOUND, 0);
 
 }
 
 
 
-void init_beep()
+int init_beep()
 {
 	int console = open("/dev/console", O_WRONLY);
 
 	if (console == -1) {
 		perror("open /dev/console");
-		console = NULL;
-		return;
+		console = 0;
+		return 1;
 	}
 
 	return console;
